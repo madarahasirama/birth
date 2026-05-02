@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Romantic Scrapbook | Happy Birthday ❤️</title>
+  <style>
+    /* ========== style.css ========== */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #f8f0e3;  /* warm cream base */
+      background-image: radial-gradient(circle at 10% 20%, rgba(241, 196, 169, 0.15) 2%, transparent 2.5%),
+                        radial-gradient(circle at 85% 45%, rgba(230, 170, 140, 0.1) 1.5%, transparent 2%);
+      background-size: 35px 35px, 28px 28px;
+      font-family: 'Segoe UI', 'Georgia', 'Times New Roman', serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* ========== COVER STYLE ========== */
+    .cover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff9f0;
+      background: linear-gradient(135deg, #fff5ea 0%, #ffe7db 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      backdrop-filter: blur(2px);
+    }
+
+    .cover-content {
+      text-align: center;
+      max-width: 90%;
+      padding: 2rem 2rem 2.5rem;
+      background: rgba(255, 245, 235, 0.9);
+      border-radius: 48px 24px 48px 24px;
+      box-shadow: 0 25px 40px rgba(0, 0, 0, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+      border: 1px solid #ffcfb6;
+      backdrop-filter: blur(4px);
+      transform: rotate(-0.5deg);
+    }
+
+    .cover-content h1 {
+      font-size: 3rem;
+      font-family: 'Brush Script MT', 'Dancing Script', cursive;
+      color: #b3475a;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 0 #ffe0c0;
+      margin-bottom: 0.5rem;
+    }
+
+    .cover-content p {
+      font-size: 1.2rem;
+      color: #a5536b;
+      margin: 1rem 0 1.8rem;
+      font-style: italic;
+      border-top: 1px dashed #f3bc9c;
+      display: inline-block;
+      padding-top: 0.8rem;
+    }
+
+    .open-btn {
+      background: #f7bcb0;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #5a2e3a;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #b46f5e;
+      transition: all 0.2s ease;
+      font-family: 'Segoe UI', cursive;
+      backdrop-filter: blur(4px);
+      letter-spacing: 1px;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #b46f5e;
+      background: #ffcdbc;
+    }
+
+    .open-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b46f5e;
+    }
+
+    /* ========== SCRAPBOOK (awal hidden) ========== */
+    .scrapbook {
+      display: none;
+      max-width: 1300px;
+      width: 100%;
+      background: #fef7e8;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.08"><path fill="%23e6c3a0" d="M70,40 L90,20 L110,40 L130,30 L120,55 L140,70 L115,80 L105,105 L80,95 L55,110 L65,85 L45,70 L68,58 Z"/><circle cx="160" cy="40" r="10"/><circle cx="30" cy="150" r="12"/></svg>');
+      background-repeat: repeat;
+      background-size: 55px;
+      border-radius: 32px;
+      padding: 2rem 1.5rem 2.5rem;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.1), inset 0 0 0 2px #fff8f0, inset 0 0 0 6px #f5e0cd;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    /* fade-in animation */
+    @keyframes fadeInScrap {
+      0% { opacity: 0; transform: scale(0.98); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .scrapbook.visible {
+      display: block;
+      animation: fadeInScrap 0.8s ease-out forwards;
+    }
+
+    /* title & romantic text */
+    .scrapbook-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .handwritten {
+      font-family: 'Brush Script MT', 'Segoe Script', 'Pacifico', cursive;
+      font-size: 3.8rem;
+      color: #bd5f6e;
+      text-shadow: 3px 3px 0 #ffe0ce;
+      letter-spacing: 1px;
+      margin-bottom: 0.2rem;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 3px 3px 0 #ffe0ce; }
+      50% { text-shadow: 3px 3px 0 #ffe0ce, 0 0 15px rgba(189, 95, 110, 0.6); }
+    }
+
+    .sub-name {
+      font-size: 1.6rem;
+      font-family: 'Georgia', serif;
+      color: #c2777e;
+      background: rgba(255, 240, 225, 0.7);
+      display: inline-block;
+      padding: 0.2rem 1.2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      font-style: italic;
+      border: 1px solid #f6cfb0;
+    }
+
+    .love-message {
+      max-width: 700px;
+      margin: 1.2rem auto 0;
+      background: #fff5ea;
+      padding: 1rem 1.8rem;
+      border-radius: 40px 12px 40px 12px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #63423e;
+      box-shadow: inset 0 0 0 1px #fbe5cf, 0 6px 12px rgba(0, 0, 0, 0.02);
+      font-family: 'Georgia', serif;
+      border-left: 6px solid #ffb4a2;
+    }
+
+    .soundtrack-container {
+      max-width: 420px;
+      margin: 1.5rem auto 0;
+      background: #fff5ea;
+      padding: 1rem 1.2rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: inset 0 0 0 1px #fbe5cf, 0 6px 12px rgba(0, 0, 0, 0.02);
+      border-left: 6px solid #ffb4a2;
+      text-align: center;
+    }
+
+    .soundtrack-header {
+      font-size: 1rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      color: #b3475a;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+    }
+
+    .soundtrack-note {
+      margin: 0 0 1rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.95rem;
+      color: #63423e;
+      line-height: 1.4;
+    }
+
+    .soundtrack-container audio {
+      width: 100%;
+      border-radius: 18px;
+      background: rgba(255, 245, 234, 0.8);
+      outline: none;
+    }
+
+    .video-container {
+      max-width: 500px;
+      margin: 2rem auto 0;
+      background: #fff5ea;
+      padding: 1rem 1.2rem;
+      border-radius: 40px 12px 40px 12px;
+      box-shadow: inset 0 0 0 1px #fbe5cf, 0 6px 12px rgba(0, 0, 0, 0.02);
+      border-left: 6px solid #ffb4a2;
+      text-align: center;
+    }
+
+    .video-header {
+      font-size: 1rem;
+      font-family: 'Segoe UI', sans-serif;
+      font-weight: 700;
+      color: #b3475a;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+    }
+
+    .video-note {
+      margin: 0 0 1rem;
+      font-family: 'Georgia', serif;
+      font-size: 0.95rem;
+      color: #63423e;
+      line-height: 1.4;
+    }
+
+    /* gallery scrapbook layout */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      margin: 2.5rem 0 1rem;
+      position: relative;
+    }
+
+    /* POLAROID CARD */
+    .polaroid {
+      position: relative;
+      background: #fffef7;
+      padding: 14px 14px 20px 14px;
+      width: 280px;
+      box-shadow: 0 14px 20px rgba(0, 0, 0, 0.15);
+      transition: all 0.25s ease-in-out;
+      cursor: pointer;
+      border-radius: 5px 12px 12px 5px;
+      backdrop-filter: blur(0px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* rotasi acak seperti scrapbook nyata */
+    .polaroid:nth-child(1) { transform: rotate(-2.5deg); margin-top: 10px; }
+    .polaroid:nth-child(2) { transform: rotate(3deg); margin-bottom: 15px; }
+    .polaroid:nth-child(3) { transform: rotate(-1deg); margin-top: -5px; margin-right: 10px; }
+    .polaroid:nth-child(4) { transform: rotate(4.2deg); margin-left: 8px; }
+    .polaroid:nth-child(5) { transform: rotate(-3.2deg); margin-top: 20px; }
+    .polaroid:nth-child(6) { transform: rotate(2.8deg); margin-bottom: 5px; }
+
+    .polaroid:hover {
+      transform: scale(1.02) rotate(0deg) !important;
+      box-shadow: 0 20px 28px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      z-index: 12;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 0.95;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      transition: filter 0.2s;
+      background: #e8dccc;
+    }
+
+    /* caption romantis */
+    .caption {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 0.9rem;
+      color: #946b62;
+      margin-top: 14px;
+      text-align: center;
+      border-top: 1px solid #ffdbc5;
+      padding-top: 10px;
+      width: 100%;
+      font-style: italic;
+    }
+
+    /* efek tape (selotip) di beberapa polaroid */
+    .polaroid .tape {
+      position: absolute;
+      width: 55px;
+      height: 28px;
+      background: #f7e5cf;
+      opacity: 0.8;
+      top: -12px;
+      left: 20px;
+      transform: rotate(-12deg);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      border-radius: 2px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .polaroid .tape.right {
+      left: auto;
+      right: 18px;
+      transform: rotate(10deg);
+      background: #ebd5bb;
+    }
+
+    .polaroid .tape.mid {
+      left: 40%;
+      transform: rotate(4deg);
+      width: 45px;
+      background: #f1dfc6;
+    }
+
+    /* stiker kecil (hati, bintang) ditempel manual */
+    .sticker {
+      position: absolute;
+      font-size: 1.9rem;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 8;
+      filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.1));
+    }
+
+    /* menambahkan stiker di background scrapbook */
+    .sticker-1 { top: 15px; left: 20px; transform: rotate(-10deg); }
+    .sticker-2 { bottom: 10px; right: 25px; transform: rotate(12deg); }
+    .sticker-3 { top: 30%; right: 10px; transform: rotate(25deg); }
+    .sticker-4 { top: 50%; left: 5px; transform: rotate(-15deg); }
+    .sticker-5 { bottom: 20%; left: 10px; transform: rotate(20deg); }
+
+    /* animasi mengambang untuk stiker */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .sticker {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* LIGHTBOX (simple, tanpa library) */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(30, 15, 20, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .lightbox.active {
+      display: flex;
+      animation: fadeInLight 0.25s ease;
+    }
+
+    @keyframes fadeInLight {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-img {
+      max-width: 85vw;
+      max-height: 75vh;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      border: 8px solid #fff6ea;
+      transform: rotate(0deg);
+      transition: 0.2s;
+    }
+
+    .close-lightbox {
+      position: absolute;
+      top: 25px;
+      right: 35px;
+      font-size: 40px;
+      color: #ffe3d4;
+      background: rgba(0,0,0,0.4);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: monospace;
+      transition: 0.2s;
+    }
+
+    .close-lightbox:hover {
+      background: #c28d7e;
+      transform: scale(1.05);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 40px;
+      color: #ffe3d4;
+      background: rgba(0,0,0,0.4);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+      z-index: 10;
+    }
+
+    .lightbox-nav:hover {
+      background: #c28d7e;
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
+
+    /* ========== RESPONSIVE MOBILE (max-width:600px) ========== */
+    @media (max-width: 600px) {
+      body {
+        padding: 0.8rem;
+      }
+      .scrapbook {
+        padding: 1rem;
+      }
+      .handwritten {
+        font-size: 2.5rem;
+      }
+      .sub-name {
+        font-size: 1.2rem;
+      }
+      .gallery {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .polaroid {
+        width: 96%;
+        max-width: 360px;
+        margin: 0 0 15px 0 !important;
+        transform: none !important;
+        rotate: 0deg !important;
+      }
+      .polaroid:hover {
+        transform: scale(1.01) !important;
+      }
+      .tape {
+        transform: scale(0.8) rotate(0deg) !important;
+        top: -8px;
+      }
+      .sticker {
+        font-size: 1.5rem;
+      }
+      .love-message {
+        font-size: 0.95rem;
+        padding: 0.8rem;
+      }
+      .cover-content h1 {
+        font-size: 2.2rem;
+      }
+      .open-btn {
+        padding: 12px 24px;
+        font-size: 1rem;
+      }
+    }
+
+    /* sentuhan tambahan: pita hias */
+    .ribbon {
+      height: 6px;
+      background: repeating-linear-gradient(45deg, #f7b395, #f7b395 15px, #ffe0cf 15px, #ffe0cf 30px);
+      width: 80%;
+      margin: 0 auto 1rem;
+      border-radius: 10px;
+    }
+
+    /* ========== CAROUSEL WHEEL 3D ========== */
+    .carousel-container {
+      margin: 2rem 0;
+      position: relative;
+      height: 400px;
+      perspective: 1000px;
+      background: rgba(255, 245, 235, 0.8);
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 2px #f5e0cd;
+      overflow: hidden;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s ease;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      width: 300px;
+      height: 200px;
+      top: 50%;
+      left: 50%;
+      transform-origin: center;
+      transform: translate(-50%, -50%) rotateY(calc(var(--i) * 60deg)) translateZ(300px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0.7;
+      transition: opacity 0.5s;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      border: 4px solid #fff;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.8);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s;
+      z-index: 10;
+    }
+
+    .carousel-nav:hover {
+      background: #f7bcb0;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .carousel-prev {
+      left: 20px;
+    }
+
+    .carousel-next {
+      right: 20px;
+    }
+
+    .carousel-indicators {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .indicator.active {
+      background: #f7bcb0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- COVER HALAMAN -->
+<div class="cover" id="cover">
+  <div class="cover-content">
+    <h1>📖Birtday Card💕</h1>
+    <p>Sebuah Ucapan tulus dari seorang manusia...</p>
+    <button class="open-btn" id="openBtn">Klik untuk bukaa💌</button>
+  </div>
+</div>
+
+<!-- SCRAPBOOK UTAMA (awal tersembunyi) -->
+<div class="scrapbook" id="scrapbook">
+  <!-- Stiker tempelan manual -->
+  <div class="sticker sticker-1">🌸✨</div>
+  <div class="sticker sticker-2">💖🎀</div>
+  <div class="sticker sticker-3">🍰🎂</div>
+  <div class="sticker sticker-4">🎈❤️</div>
+  <div class="sticker sticker-5">🌟💕</div>
+
+  <div class="scrapbook-header">
+    <div class="ribbon"></div>
+    <h1 class="handwritten">Happy Birthday ❤️</h1>
+    <div class="sub-name">Untuk kamu, Kerin 🌷</div>
+    <div class="love-message">
+      🌟Selamat ulang Tahun kerinn, HAPPY SWEET SEVENTEEN YAA. Semoga semua doa harapan yang kamu miliki di kabulkan oleh Tuhan yang maha Kuasa. 
+      🌙Semanggat OPSI yaa, Tetap Sehat dan semangat jugaa ibu ketupat. Dan jugaa Semangatt OSK KERINN. 
+      💫 Doaku padamu adalah semoga diberikan kesehatan selalu panjang umur dan selalu dengar-dengaran orang tua yaa. Anak kecil itu harus patuh terhadap orang tua(termasuk saya wkwkwk). Dan ya surat ini dibikin pada saat ada dehhh. Ini adalah bukti rasa balas dendam yang sa tunggu tunggu dari 30 hari yang lalu. dan juga sebagai tanda ucapan happy birtday dari cowomu.
+      sa harap ko suka ya ama ni surat, walau ada alay-alaynya. toh cuman koe yang baca. Dan juga saya mo minta maaf ya soalnya sa belakangan ini lagi sensi dan reseh bet ke koe, soalnya sa mo ngeprank koe gituu, cumankan kalo pas hari H nya ko tahu, jadinya sa su persiapkan dari jauuuhhh jaauuhhh hari bangett. semua itu sa lakukan berdasar prankk sajaa, sorry yaa kalo pranknya udah kelewatan, karena kayak pas 2 mei sa baca pesanmu itu kayak, sa mo menangis wwey sa jujur nda sangka, sa buka mata, lihat hp, ada pesanmu yang kayak gituu, sa jujur sedih sekali coo... dan bangkenya pesan ini sa tulis pas 2 mei pagi.
+      kerin sorry se sorry sorrynya. tidak apa apa lah ko marah saya ulang, saya so keterlaluan sih disitu sa minta maaf sebesar besarnya.
+      <p>-Dari Your Cowo/pacar/besti/teman/LEYONNN</p>
+    </div>
+  </div>
+
+  <!-- Soundtrack Musik -->
+  <div class="soundtrack-container">
+    <div class="soundtrack-header">Soundtrack</div>
+    <p class="soundtrack-note">🎵hehe.</p>
+    <audio controls autoplay loop>
+      <source src="photos/Audiomusic.mpeg" type="audio/mpeg">
+      Browser Anda tidak mendukung elemen audio.
+    </audio>
+  </div>
+
+  <!-- Galeri Polaroid dengan efek scrapbook, tape, caption -->
+  <div class="gallery" id="galleryContainer">
+    <!-- Polaroid 1 -->
+    <div class="polaroid" data-img-idx="0">
+      <div class="tape"></div>
+      <img src="photos/sunshine.jpeg" alt="Kenangan manis bersama" loading="lazy">
+      <div class="caption">☕ "Senyummu lebih hangat dari Mentari di pagi hari" — kita & kenangan manis ✨</div>
+    </div>
+    <!-- Polaroid 2 -->
+    <div class="polaroid" data-img-idx="1">
+      <img src="photos/fotbarkesekian.jpg" alt="Sunset bersama" loading="lazy">
+      <div class="caption">🌅 "Langit Biru tak seindah sedetik bersamamu"</div>
+      <div class="tape right"></div>
+    </div>
+    <!-- Polaroid 3 -->
+    <div class="polaroid" data-img-idx="2">
+      <img src="photos/27 April 20268.jpeg" alt="Bunga dan tawa" loading="lazy">
+      <div class="caption">🌹 "Kalau matahari menghangatkan Bumi, kalau kamu menghangatkan hati"</div>
+      <div class="tape mid"></div>
+    </div>
+    <!-- Polaroid 4 -->
+    <div class="polaroid" data-img-idx="3">
+      <img src="photos/27 April 20263.jpeg" alt="jalan berdua" loading="lazy">
+      <div class="caption">🚶‍♀️🚶‍♂️ "Setiap momen bersamamu adalah puisi yang tak berujung"</div>
+    </div>
+    <!-- Polaroid 5 (dengan tape tambahan) -->
+    <div class="polaroid" data-img-idx="4">
+      <div class="tape"></div>
+      <img src="photos/pixel.png" alt="Cahaya bintang" loading="lazy">
+      <div class="caption">⭐ "Malam yang gelap jadi terang karena matamu yang berbinar"</div>
+    </div>
+    <!-- Polaroid 6 -->
+    <div class="polaroid" data-img-idx="5">
+      <img src="photos/5kopi.jpg" alt="pelangi cinta" loading="lazy">
+      <div class="caption">🌈 "Kamu adalah Bidadari pertama di hatiku" — Happy birthday, love</div>
+      <div class="tape right"></div>
+    </div>
+  </div>
+
+  <!-- CAROUSEL WHEEL 3D -->
+  <div class="carousel-container">
+    <div class="carousel" id="carousel">
+      <div class="carousel-slide active" style="--i: 0;">
+        <img src="photos/fotbarkesekiannnn.jpg" alt="Kenangan manis bersama">
+      </div>
+      <div class="carousel-slide" style="--i: 1;">
+        <img src="photos/27 April 2026.jpeg" alt="Sunset bersama">
+      </div>
+      <div class="carousel-slide" style="--i: 2;">
+        <img src="photos/43fotbar.jpg" alt="Bunga dan tawa">
+      </div>
+      <div class="carousel-slide" style="--i: 3;">
+        <img src="photos/fotbarkesekiannn.jpg" alt="jalan berdua">
+      </div>
+      <div class="carousel-slide" style="--i: 4;">
+        <img src="photos/37fotbar.jpg" alt="Cahaya bintang">
+      </div>
+      <div class="carousel-slide" style="--i: 5;">
+        <img src="photos/14fotbar.jpg" alt="pelangi cinta">
+      </div>
+    </div>
+    <button class="carousel-nav carousel-prev" id="prevBtn">&#10094;</button>
+    <button class="carousel-nav carousel-next" id="nextBtn">&#10095;</button>
+    <div class="carousel-indicators" id="indicators">
+      <div class="indicator active" data-slide="0"></div>
+      <div class="indicator" data-slide="1"></div>
+      <div class="indicator" data-slide="2"></div>
+      <div class="indicator" data-slide="3"></div>
+      <div class="indicator" data-slide="4"></div>
+      <div class="indicator" data-slide="5"></div>
+    </div>
+  </div>
+
+  <!-- Video Kenangan -->
+  <div class="video-container">
+    <div class="video-header">BTS</div>
+    <p class="video-note">🎥 MAAFKAN SAYA KERINN. Klik play untuk menonton. FYI, sa jujur gak tega sekali balas dry text gitu.</p>
+    <video controls style="max-width: 100%; border-radius: 20px;">
+      <source src="photos/VIDKLARIF.mp4" type="video/mp4">
+      Browser Anda tidak mendukung elemen video.
+    </video>
+    <audio controls style="width: 100%; margin-top: 0.5rem; border-radius: 18px; background: rgba(255, 245, 234, 0.8); outline: none;">
+      <source src="photos/Audiomusic.mpeg" type="audio/mpeg">
+      Browser Anda tidak mendukung elemen audio.
+    </audio>
+  </div>
+
+  <!-- tambahan elemen dekorasi scrapbook (clip, kertas) -->
+  <div style="text-align: center; margin-top: 2rem; font-size: 0.8rem; color: #b77971; font-family: monospace; border-top: 1px dashed #ecc6b0; padding-top: 1rem;">
+    💌 dibuat dengan segenap hati • every piece of love is real 💌
+    <p> - With love, Your Leyonn </p>
+  </div>
+</div>
+
+<!-- LIGHTBOX sederhana -->
+<div id="lightbox" class="lightbox">
+  <span class="close-lightbox" id="closeLightboxBtn">✕</span>
+  <span class="lightbox-nav lightbox-prev" id="lightboxPrev">&lt;</span>
+  <span class="lightbox-nav lightbox-next" id="lightboxNext">&gt;</span>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="kenangan indah">
+</div>
+
+<script>
+  // ========== script.js ========== 
+  (function() {
+    // Ambil element penting
+    const cover = document.getElementById('cover');
+    const openBtn = document.getElementById('openBtn');
+    const scrapbookDiv = document.getElementById('scrapbook');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+    const audio = document.querySelector('audio');
+
+    // FUNGSI BUKA SCRAPBOOK (hilangkan cover dengan fade & muncul scrapbook)
+    function openScrapbook() {
+      if (!cover || !scrapbookDiv) return;
+      // fade-out cover
+      cover.style.opacity = '0';
+      setTimeout(() => {
+        cover.style.display = 'none';
+      }, 500);
+      // tampilkan scrapbook dengan animasi fade-in
+      scrapbookDiv.classList.add('visible');
+      // mulai putar musik
+      if (audio) {
+        audio.play().catch(() => {});
+      }
+    }
+
+    // Event listener tombol open
+    if (openBtn) {
+      openBtn.addEventListener('click', openScrapbook);
+    }
+
+    // ---------- LIGHTBOX INTERAKSI (klik semua foto polaroid) ----------
+    const allPolaroidImages = document.querySelectorAll('.polaroid img');
+    
+    function showLightbox(imgSrc) {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = imgSrc;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden'; // mencegah scrolling belakang
+    }
+
+    function closeLightbox() {
+      if (lightbox) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+        lightboxImg.src = '';
+      }
+    }
+
+    // Pasang event ke semua gambar di polaroid
+    allPolaroidImages.forEach(img => {
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const source = img.getAttribute('src');
+        if (source) {
+          showLightbox(source);
+        }
+      });
+    });
+
+    // Tutup lightbox via tombol close
+    if (closeLightboxBtn) {
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+    }
+
+    // Tutup lightbox dengan klik area luar (background)
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+          closeLightbox();
+        }
+      });
+    }
+
+    // tambahkan fallback jika foto polaroid belum dimuat? 
+    // optional: efek zoom lembut sudah dari hover CSS
+    // juga pastikan pada mobile rotasi di hapus (via CSS media query sudah)
+    
+    // STIKER DINAMIS (tambahan sentuhan stiker floating + efek hati, tidak wajib, namun memberi kesan scrapbook)
+    // secara manual menambahkan stiker lain di gallery dengan posisi acak (opsional, tapi dibuat element kecil)
+    const galleryContainer = document.getElementById('galleryContainer');
+    if (galleryContainer && window.innerWidth > 600) {
+      // menambahkan beberapa 'stiker flying' di sekitar polaroid untuk kesan scrapbook yang lebih ramai (tapi tidak mengganggu)
+      const extraStickerNames = ['❤️', '💌', '🎈', '📸', '✨', '🌸'];
+      for (let i = 0; i < 4; i++) {
+        let stickerSpan = document.createElement('div');
+        stickerSpan.classList.add('sticker');
+        stickerSpan.style.position = 'absolute';
+        stickerSpan.style.fontSize = '1.6rem';
+        stickerSpan.style.opacity = '0.6';
+        stickerSpan.style.pointerEvents = 'none';
+        stickerSpan.innerText = extraStickerNames[Math.floor(Math.random() * extraStickerNames.length)];
+        // posisi random dalam container relative
+        let topRand = Math.random() * 80 + 10;
+        let leftRand = Math.random() * 90;
+        stickerSpan.style.top = topRand + '%';
+        stickerSpan.style.left = leftRand + '%';
+        stickerSpan.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+        stickerSpan.style.zIndex = 3;
+        galleryContainer.style.position = 'relative';
+        galleryContainer.appendChild(stickerSpan);
+      }
+    }
+
+    // TAMBAHKAN EFEK HOVER ZOOM ringan sudah ada di CSS, namun untuk memastikan konsistensi
+    // juga lakukan penyesuaian rotasi ulang jika mobile (sudah dipastikan di media query)
+    // supaya lebih manis, setiap polaroid memiliki caption yang beragam
+
+    // deteksi resize untuk memastikan galeri tidak bergeser (sudah responsif)
+    window.addEventListener('resize', function() {
+      if (window.innerWidth <= 600) {
+        // rotasi dipaksa hilang via CSS, tidak perlu tambahan js
+        // memastikan semua polaroid tanpa transform inline
+        const pols = document.querySelectorAll('.polaroid');
+        pols.forEach(p => {
+          p.style.transform = '';
+        });
+      } else {
+        // jika ada inline style mengganggu, hapus
+        const pols = document.querySelectorAll('.polaroid');
+        pols.forEach(p => {
+          if(p.style.transform && window.innerWidth > 600) {
+            // biarkan tetap class rotasi, remove inline agar tidak override
+            p.style.transform = '';
+          }
+        });
+      }
+    });
+
+    // sedikit sentuhan: jika cover belum di klik, pastikan scroll tidak terjadi di cover
+    if(cover) {
+      document.body.style.overflow = 'hidden';
+      const removeOverflow = () => {
+        if (cover.style.display === 'none') {
+          document.body.style.overflow = '';
+        } else {
+          document.body.style.overflow = 'hidden';
+        }
+      };
+      // observer kecil jika cover hilang
+      const observer = new MutationObserver(() => {
+        if (cover.style.display === 'none') {
+          document.body.style.overflow = '';
+          observer.disconnect();
+        }
+      });
+      observer.observe(cover, { attributes: true, attributeFilter: ['style'] });
+    }
+
+    // JIKA tombol open belum di klik, tapi pengguna bisa akses? tetap aman. 
+    // Menambahkan fallback untuk meyakinkan lightbox bisa berfungsi walau gambar dinamis
+
+    // ========== CAROUSEL 3D FUNCTIONALITY ==========
+    const carousel = document.getElementById('carousel');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indicators = document.querySelectorAll('.indicator');
+    const slides = document.querySelectorAll('.carousel-slide');
+    const carouselImages = document.querySelectorAll('.carousel-slide img');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    let currentSlide = 0;
+    const totalSlides = 6;
+    let currentLightboxSlide = 0;
+    const totalSlidesLightbox = carouselImages.length;
+
+    function updateCarousel() {
+      carousel.style.transform = `rotateY(${currentSlide * -60}deg)`;
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === currentSlide);
+      });
+      indicators.forEach((ind, index) => {
+        ind.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateCarousel();
+    }
+
+    function goToSlide(slideIndex) {
+      currentSlide = slideIndex;
+      updateCarousel();
+    }
+
+    function nextLightboxSlide() {
+      currentLightboxSlide = (currentLightboxSlide + 1) % totalSlidesLightbox;
+      lightboxImg.src = carouselImages[currentLightboxSlide].src;
+    }
+
+    function prevLightboxSlide() {
+      currentLightboxSlide = (currentLightboxSlide - 1 + totalSlidesLightbox) % totalSlidesLightbox;
+      lightboxImg.src = carouselImages[currentLightboxSlide].src;
+    }
+
+    // Click on carousel images to open lightbox
+    carouselImages.forEach((img, index) => {
+      img.addEventListener('click', () => {
+        showLightbox(img.src);
+        currentLightboxSlide = index;
+      });
+    });
+
+    if (lightboxPrev) lightboxPrev.addEventListener('click', prevLightboxSlide);
+    if (lightboxNext) lightboxNext.addEventListener('click', nextLightboxSlide);
+
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => goToSlide(index));
+    });
+
+    // Auto-play carousel every 5 seconds
+    setInterval(nextSlide, 5000);
+
+    console.log('Romantic Scrapbook siap! 💖');
+  })();
+</script>
+</body>
+</html>
